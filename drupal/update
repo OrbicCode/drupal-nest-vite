@@ -2,6 +2,7 @@
 
 # Composer install
 composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+echo "\$settings['trusted_host_patterns'] = ['^localhost$', '^127\\.0\\.0\\.1$', '.*'];" >> web/sites/default/settings.php
 
 drush cr
 

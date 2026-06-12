@@ -1,1 +1,5 @@
+<?php 
 
+function vite_helpers_page_attachments(array &$attachments) {
+  $attachments['#attached']['library'][] = 'vite_helpers/ajax-compat';
+}

@@ -9,4 +9,9 @@ export class DrupalController {
   async test() {
     return this.drupalService.test();
   }
+
+  @Get('homepage-config')
+  async getHomepageConfig() {
+    return this.drupalService.getHomepageConfig();
+  }
 }

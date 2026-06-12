@@ -5,3 +5,11 @@ vite_helpers.test:
   methods: [GET]
   requirements:
     _permission: "access content"
+
+vite_helpers.homepage:
+  path: "/api/homepage-config"
+  defaults:
+    _controller: Drupal\vite_helpers\Controller\ViteHelpersController:getHomepageConfig
+  methods: [GET]
+  requirements:
+    _permission: "access content"
