@@ -1,14 +1,8 @@
 #!/bin/bash
 
 # Composer install
-# composer require drush/drush
 composer install --no-dev --optimize-autoloader --no-interaction --no-progress
 
-# # Import configuration and update database
-# drush config:import -y
-# drush updatedb -y
-
-# # Clear Drupal cache
-# drush cr
+drush cr
 
 echo "Update completed successfully!"
