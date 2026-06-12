@@ -1,0 +1,5 @@
+name: Vite Helpers
+type: module
+description: Various API calls for Vite Helpers.
+package: Custom
+core_version_requirement: ^11

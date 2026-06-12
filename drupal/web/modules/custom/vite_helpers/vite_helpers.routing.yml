@@ -1,0 +1,7 @@
+vite_helpers.test:
+  path: "/api/test"
+  defaults:
+    _controller: Drupal\vite_helpers\Controller\ViteHelpersController:test
+  methods: [GET]
+  requirements:
+    _permission: "access content"

@@ -1,0 +1,32 @@
+services:
+  drupal:
+    build:
+      context: ./drupal
+      dockerfile: Dockerfile
+    container_name: drupal
+    ports:
+      - "8080:80"
+    volumes:
+      - ./drupal/update:/opt/drupal/update
+      - ./drupal/setup:/opt/drupal/setup
+      - ./drupal/web/modules:/opt/drupal/web/modules
+      - drupal_db:/opt/drupal/db
+    command: >
+      bash -c "bash /opt/drupal/setup && apache2-foreground"
+
+  backend:
+    build:
+      context: ./backend
+    container_name: backend
+    environment:
+      - PORT=4000
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend:/app
+      - ./backend/node_modules:/app/node_modules
+    depends_on:
+      - drupal
+
+volumes:
+  drupal_db:

@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Composer install
+composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+# Setup database directory
+mkdir -p /opt/drupal/db
+chown -R www-data:www-data /opt/drupal/db
+chmod 755 /opt/drupal/db
+
+# Setup files directory
+mkdir -p web/sites/default/files
+chown -R www-data:www-data web/sites/default/files
+
+# Setup private files directory
+mkdir -p private
+chown -R www-data:www-data private
+
+# Install Drupal
+drush site:install standard \
+  --db-url='sqlite://localhost/../db/drupal.sqlite?module=sqlite' \
+  --account-name=admin --account-pass=admin -y
+chown www-data:www-data /opt/drupal/db/drupal.sqlite 2>/dev/null || true
+
+# Bash Update
+bash update
+
+echo "Setup completed successfully!"
